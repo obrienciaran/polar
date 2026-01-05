@@ -5,6 +5,7 @@ import { useAuth } from '@/hooks'
 import { usePostHog } from '@/hooks/posthog'
 import { useCreateOrganization } from '@/hooks/queries'
 import { setValidationErrors } from '@/utils/api/errors'
+import { CONFIG } from '@/utils/config'
 import { FormControl } from '@mui/material'
 import { schemas } from '@polar-sh/client'
 import Button from '@polar-sh/ui/components/atoms/Button'
@@ -350,6 +351,17 @@ export const OrganizationStep = ({
                       Back to Dashboard
                     </Button>
                   </Link>
+                )}
+                {!hasExistingOrg && (
+                  <Button
+                    variant="secondary"
+                    fullWidth
+                    onClick={() =>
+                      router.push(`${CONFIG.BASE_URL}/v1/auth/logout`)
+                    }
+                  >
+                    Logout
+                  </Button>
                 )}
               </FadeUp>
             </form>
